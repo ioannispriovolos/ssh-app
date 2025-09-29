@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>SSH Portal</title>
+</head>
+<body>
+  {% if user.is_authenticated %}
+    <p>Welcome, {{ user.username }} |
+      <!-- <a href="{% url 'logout' %}">Logout</a></p> -->
+  <form method="post" action="{% url 'logout' %}">
+    {% csrf_token %}
+  <button type="submit">Logout</button>
+  </form>
+  {% endif %}
+  {% block content %}{% endblock %}
+</body>
+</html>

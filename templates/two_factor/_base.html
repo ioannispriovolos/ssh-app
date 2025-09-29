@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <title>{% block title %}Two Factor Authentication{% endblock %}</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+        /* Basic styles to make it look neat */
+        body {
+            font-family: Arial, sans-serif;
+            margin: 2rem;
+            background: #f7f9fc;
+            color: #333;
+        }
+        header {
+            border-bottom: 1px solid #ccc;
+            margin-bottom: 1.5rem;
+            padding-bottom: 0.5rem;
+        }
+        main {
+            max-width: 600px;
+            margin: auto;
+            background: white;
+            padding: 1.5rem 2rem;
+            box-shadow: 0 2px 8px rgb(0 0 0 / 0.1);
+            border-radius: 6px;
+        }
+        footer {
+            margin-top: 2rem;
+            font-size: 0.8rem;
+            color: #666;
+            text-align: center;
+        }
+        a {
+            color: #1a73e8;
+            text-decoration: none;
+        }
+        a:hover {
+            text-decoration: underline;
+        }
+    </style>
+    {% block extra_head %}{% endblock %}
+</head>
+<body>
+    <header>
+        <h1>{% block header %}Two Factor Authentication{% endblock %}</h1>
+    </header>
+    <main>
+        {% block content %}{% endblock %}
+    </main>
+    <footer>
+        <p>© {{ now|date:"Y" }} NECCA</p>
+    </footer>
+</body>
+</html>
